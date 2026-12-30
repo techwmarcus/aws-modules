@@ -14,7 +14,7 @@ resource "aws_eks_cluster" "example" {
   compute_config {
     enabled       = true
     node_pools    = ["general-purpose"]
-    node_role_arn = aws_iam_role.node.arn
+    node_role_arn = aws_iam_role.node_group.arn
   }
   vpc_config {
     subnet_ids = var.private_subnet_ids
@@ -38,7 +38,7 @@ resource "aws_eks_cluster" "example" {
   # after EKS Cluster handling. Otherwise, EKS will not be able to
   # properly delete EKS managed EC2 infrastructure such as Security Groups.
   depends_on = [
-    aws_iam_role_policy_attachment.cluster_AmazonEKSClusterPolicy,
+    aws_iam_role_policy_attachment.auto_mode_cluster,
   ]
 }
 
